@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prime Cut Barbershop</title>
+  <meta name="description" content="Prime Cut Barbershop — Classic cuts, modern style. Book your appointment today.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- simple inline logo -->
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="#111" />
+          <path d="M6 8h12v2H6z" fill="#fff"/>
+          <path d="M6 12h8v2H6z" fill="#fff"/>
+        </svg>
+        <span class="brand-name">Prime Cut</span>
+      </div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#booking">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Fresh cuts. Friendly chairs.</h1>
+          <p>Classic barbering and modern styles for men & women. Walk-ins welcome — appointments recommended.</p>
+          <p class="hero-ctas">
+            <a class="btn" href="#booking">Book an Appointment</a>
+            <a class="btn ghost" href="#services">View Services</a>
+          </p>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- decorative placeholder -->
+          <div class="image-box">Barbershop</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Haircut</h3>
+            <p>Precision cuts, fades, and scissor work.</p>
+            <div class="price">From $25</div>
+          </article>
+          <article class="card">
+            <h3>Beard Trim</h3>
+            <p>Shape and maintain your beard with expert care.</p>
+            <div class="price">From $12</div>
+          </article>
+          <article class="card">
+            <h3>Kids</h3>
+            <p>Friendly, quick cuts for kids.</p>
+            <div class="price">From $18</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>About Prime Cut</h2>
+        <p>We’re a neighborhood barbershop focused on great service, quality cuts, and a relaxed atmosphere. Our team blends classic barbering techniques with contemporary trends.</p>
+      </div>
+    </section>
+
+    <section id="booking" class="section booking">
+      <div class="container">
+        <h2>Book an Appointment</h2>
+        <p>Enter your details and preferred time; we will confirm by email or phone.</p>
+        <form id="bookingForm" class="form">
+          <div class="form-row">
+            <input name="name" type="text" placeholder="Full name" required>
+            <input name="phone" type="tel" placeholder="Phone" required>
+          </div>
+          <div class="form-row">
+            <input name="email" type="email" placeholder="Email">
+            <select name="service" required>
+              <option value="">Select service</option>
+              <option>Haircut</option>
+              <option>Beard Trim</option>
+              <option>Kids</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input name="date" type="date" required>
+            <input name="time" type="time" required>
+          </div>
+          <p><button type="submit" class="btn">Request Booking</button></p>
+          <p id="formMsg" class="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container contact-inner">
+        <div>
+          <h3>Contact</h3>
+          <p>123 Main St, Your City<br>Mon–Sat: 9am–6pm</p>
+          <p>Phone: <a href="tel:+10000000000">(000) 000-0000</a></p>
+        </div>
+        <div class="map">
+          <!-- Placeholder map; replace with Google Maps iframe later -->
+          <div class="map-box">Map placeholder</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Prime Cut Barbershop — All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // booking form simple handler (no backend)
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = document.getElementById('formMsg');
+      msg.textContent = 'Thanks! We received your request and will contact you to confirm.';
+      msg.classList.add('visible');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
